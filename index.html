@@ -790,7 +790,7 @@ const MONO = (gold="#e8c47c", dark="#5a0c14") => `<text x="-30" y="14" font-fami
 })();
 
 /* ---- music: soft santoor over a tanpura drone, made in the browser ---- */
-const Music = (() => {
+const Synth = (() => {
   let ctx, master, dry, rev, playing = false, timer = null, t0 = 0, cyc = 0, idx = 0;
   const SA = 293.66, B = 0.46;   // Sa = D4, one beat
   const R = {S:1, R:9/8, G:5/4, P:3/2, D:5/3};
@@ -844,7 +844,7 @@ const Music = (() => {
   let tan = 0, tanI = 0;
   function start(){
     try { if (!ctx) init(); } catch(e){ return; }
-    ctx.resume().catch(()=>{}); if (ctx.state !== "running") addEventListener("pointerdown", () => { if (wanted) start(); }, { once:true }); playing = true; $("#music").classList.remove("off");
+    ctx.resume().catch(()=>{}); if (ctx.state !== "running") addEventListener("pointerdown", () => { if (!$("#music").classList.contains("off")) start(); }, { once:true }); playing = true; $("#music").classList.remove("off");
     if (!timer){ t0 = ctx.currentTime + .3; tan = t0; cyc = 0; idx = 0; timer = setInterval(schedule, 120); schedule(); }
     master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.55, ctx.currentTime, .8);
   }
@@ -854,7 +854,31 @@ const Music = (() => {
     setTimeout(()=>{ if (!playing){ clearInterval(timer); timer = null; ctx.suspend(); } }, 900);
   }
   let wanted = true;
-  $("#music").addEventListener("click", e => { e.stopPropagation(); wanted = !playing; playing ? stop() : start(); });
+  return { start, stop };
+})();
+
+/* ---- background song: plays SONG if it is in the repo, otherwise the santoor above ---- */
+const SONG = "song.mp3";            // file name of the song uploaded next to index.html
+const Music = (() => {
+  const a = new Audio(); a.src = SONG; a.loop = true; a.preload = "auto"; a.volume = 0;
+  let songOK = null, mode = null, playing = false, wanted = true, fade = null;
+  a.addEventListener("canplaythrough", () => songOK = true, { once:true });
+  a.addEventListener("error", () => songOK = false, { once:true });
+  const btn = $("#music");
+  function ramp(to, done){ clearInterval(fade); fade = setInterval(() => { const v = a.volume + (to > a.volume ? .05 : -.08);
+    if ((to > a.volume && v >= to) || (to <= a.volume && v <= to)){ a.volume = Math.max(0, Math.min(1, to)); clearInterval(fade); done && done(); } else a.volume = Math.max(0, Math.min(1, v)); }, 80); }
+  function start(){
+    playing = true; btn.classList.remove("off");
+    if (mode === "synth" || songOK === false){ mode = "synth"; return Synth.start(); }
+    a.play().then(() => { mode = "song"; ramp(.85); }).catch(() => { if (songOK === false || a.error) { mode = "synth"; Synth.start(); }
+      else addEventListener("pointerdown", () => { if (wanted && playing) start(); }, { once:true }); });
+  }
+  function stop(){
+    playing = false; btn.classList.add("off");
+    if (mode === "synth") return Synth.stop();
+    ramp(0, () => a.pause());
+  }
+  btn.addEventListener("click", e => { e.stopPropagation(); wanted = !playing; playing ? stop() : start(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) { if (playing) stop(); } else if (wanted && document.body.classList.contains("started")) start(); });
   return { start, stop };
 })();
