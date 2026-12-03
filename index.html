@@ -100,16 +100,16 @@ h2::after{content:"";display:block;width:150px;height:16px;margin:12px auto 0;
 
 /* ---------- sections ---------- */
 section{position:relative;z-index:2;padding:90px 26px;text-align:center;overflow:hidden}
-.hero{min-height:100svh;padding-top:min(128px,15.5svh);padding-bottom:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+.hero{min-height:100svh;padding-top:min(124px,15svh);padding-bottom:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;
   background:radial-gradient(ellipse at 50% 35%,#fff7f2 0,var(--blush) 45%,#f3dcef 80%,var(--lav) 100%)}
 .mandala{position:absolute;left:50%;top:48%;width:150vw;max-width:780px;aspect-ratio:1;
   transform:translate(-50%,-50%) rotate(var(--rot,0deg));opacity:.35;pointer-events:none}
 .ganesh{font-size:min(17px,2.5svh);color:var(--goldd);letter-spacing:.05em}
-.shubh{font-size:min(42px,6svh);color:var(--rose);margin-top:2px;line-height:1.3}
-.names{font-size:min(64px,8svh);line-height:1.08;margin-top:2px;font-weight:400}
+.shubh{font-size:min(42px,5.4svh);color:var(--rose);margin-top:2px;line-height:1.3}
+.names{font-size:min(64px,7.8svh);line-height:1.08;margin-top:2px;font-weight:400}
 .names .ch{background:linear-gradient(100deg,#a8823a 0%,#e6c987 30%,#c98a9c 50%,#e6c987 70%,#a8823a 100%) 0 0/300% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  padding:.14em .34em .1em;margin:0 -.3em;filter:drop-shadow(0 2px 3px rgba(255,255,255,.95))}
+  padding:.14em .34em .1em;margin:-.14em -.3em -.1em;filter:drop-shadow(0 2px 3px rgba(255,255,255,.95))}
 .names .amp{display:block;font-size:.58em;line-height:1}
 .names .ch{display:inline-block;opacity:0;transform:translateY(30px) rotate(8deg)}
 .started .names .ch{animation:chin .9s cubic-bezier(.2,.8,.2,1) forwards, shine 5s 2.5s linear infinite}
@@ -119,7 +119,7 @@ section{position:relative;z-index:2;padding:90px 26px;text-align:center;overflow
 .divider{width:200px;height:22px;margin:min(10px,1.4svh) auto}
 
 /* scratch card */
-.scratch{position:relative;width:300px;max-width:88vw;height:min(184px,23svh);margin:min(20px,2.4svh) auto 0;border-radius:22px;overflow:hidden;
+.scratch{position:relative;width:300px;max-width:88vw;height:min(184px,21.5svh);margin:min(20px,2.4svh) auto 0;border-radius:22px;overflow:hidden;
   box-shadow:0 14px 34px rgba(194,124,144,.3),0 0 0 2px var(--goldl);user-select:none;-webkit-user-select:none}
 .scratch .under{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
   background:linear-gradient(135deg,#fffaf3,#fde9ee 50%,#eef3fb)}
@@ -302,7 +302,7 @@ body.started.past #share{display:block}
       </div>
       <canvas tabindex="0" aria-label="Scratch to reveal the dates. Press Enter to reveal."></canvas>
     </div>
-    <div class="hint" data-a="up">✦ <b>Scratch the card</b> to open your invite ✦</div>
+    <div class="hint">✦ <b>Scratch the card</b> to open your invite ✦</div>
     <div class="countdown" id="countdown"></div>
     <div class="scrollcue">SCROLL</div>
   </section>
@@ -476,7 +476,7 @@ const ICONS = {
   for (let s=0;s<n;s++){
     const st = document.createElement("div"); st.className="strand";
     st.style.animationDelay = (s*0.23)+"s";
-    const len = 3 + (s%2 ? 1 : 2) + (s===0||s===n-1?1:0);
+    const len = 2 + (s%2 ? 0 : 1) + (s===0||s===n-1?1:0);
     let h = "";
     for (let k=0;k<len;k++) h += `<div class="mg ${cls[(k+s)%3]}"></div>`;
     h += s%2 ? `<div class="bell"></div>` : `<div class="leaf"></div>`;
