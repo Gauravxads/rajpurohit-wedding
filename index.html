@@ -144,6 +144,19 @@ section{position:relative;z-index:2;padding:90px 26px;text-align:center;overflow
 .scrollcue{margin-top:24px;font-size:13px;letter-spacing:.3em;color:var(--goldd);animation:bob 2s ease-in-out infinite}
 .scrollcue::after{content:"";display:block;width:2px;height:30px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent)}
 @keyframes bob{50%{transform:translateY(8px)}}
+.hero .scrollcue{display:none!important}
+#scrollHint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 16px 8px;border-radius:30px;pointer-events:none;
+  background:rgba(255,252,245,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(184,151,90,.55);box-shadow:0 8px 22px rgba(90,70,40,.18);
+  opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#scrollHint.show{opacity:1;visibility:visible}
+#scrollHint .mouse{width:20px;height:31px;border:2px solid var(--goldd);border-radius:11px;position:relative}
+#scrollHint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;
+  background:var(--goldd);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}80%{opacity:0;transform:translateY(9px)}100%{opacity:0}}
+#scrollHint .chev{width:14px;height:14px;margin-top:-6px;animation:bob 1.6s ease-in-out infinite}
+#scrollHint small{font:600 10px "Playfair Display";letter-spacing:.32em;color:var(--goldd);margin-right:-.32em}
 
 h2{font-family:"Playfair Display";font-size:29px;line-height:1.2;color:var(--plum);font-weight:400;letter-spacing:.04em}
 .kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--goldd);margin-bottom:10px}
@@ -163,8 +176,15 @@ p.lead{font-size:21px;margin-top:16px}
 .blessing{margin-top:26px;font-size:19px;font-style:italic;color:var(--plum)}
 
 /* brides */
-.bride{padding-top:100px}
-.arch{position:relative;margin:30px auto 0;width:78%;max-width:340px}
+.bride{padding-top:96px;padding-bottom:100px;min-height:100svh}
+.bride .kicker{font-size:14px}
+.bride .btag{font:italic 500 20px "Playfair Display";color:var(--rose);margin-top:-2px}
+.arch{position:relative;margin:26px auto 0;width:90%;max-width:430px}
+.arch::before{content:"";position:absolute;left:50%;top:52%;width:135%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;
+  background:radial-gradient(circle,rgba(255,236,190,.85),rgba(255,236,190,0) 62%);pointer-events:none}
+.arch .pic::after{content:"";position:absolute;inset:-12px;border:1px solid rgba(184,151,90,.6);
+  border-radius:50% 50% 20px 20px/35% 35% 20px 20px;pointer-events:none}
+.arch .pic{position:relative}
 .arch .dome{width:60px;height:46px;margin:0 auto -6px;position:relative;z-index:2}
 .arch .pic{padding:9px;background:linear-gradient(135deg,#efe2bf,#b8975a 50%,#efe2bf);
   border-radius:50% 50% 14px 14px/34% 34% 14px 14px;box-shadow:0 20px 44px rgba(120,100,70,.35)}
@@ -180,7 +200,11 @@ p.lead{font-size:21px;margin-top:16px}
 .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%) -200% 0/250% 100% no-repeat}
 [data-a].in .shine{animation:sweep 1.6s .5s ease-out both}
 @keyframes sweep{to{background-position:200% 0}}
-.bname{font-size:76px;line-height:1;margin-top:24px;color:var(--goldd);text-shadow:0 2px 0 rgba(255,255,255,.8)}
+.bname{font-size:clamp(78px,25vw,124px);line-height:1.25;margin:22px -26px 0;padding:0 10px;overflow:visible;white-space:nowrap;
+  background:linear-gradient(100deg,#5e4520 0%,#8a6c34 30%,#d6b874 50%,#8a6c34 70%,#5e4520 100%) 0 0/300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.4px rgba(94,69,32,.3);
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.85));animation:shine 6s linear infinite}
+.bflour{display:block;width:230px;height:22px;margin:-6px auto 0}
 .invline{margin:10px auto 0;max-width:340px;font-size:19px;font-style:italic;color:var(--ink)}
 .pheredate{display:inline-block;margin-top:18px;padding:8px 22px;border:1px solid var(--gold);border-radius:30px;font-size:18px;
   color:var(--plum);background:rgba(255,255,255,.55)}
@@ -214,6 +238,13 @@ p.lead{font-size:21px;margin-top:16px}
 .panel .meta{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
 .panel .meta span{font-size:15px;padding:4px 13px;border-radius:20px;border:1px solid var(--ac);background:var(--mt)}
 .panel .meta .tba{font-style:italic;opacity:.85}
+.panel .dress{margin:16px auto 0;max-width:300px;font-size:17px;line-height:1.35}
+.panel .dress b{display:block;font:500 12px "Playfair Display";letter-spacing:.28em;text-transform:uppercase;color:var(--ac);margin-bottom:3px}
+.panel .dress i{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 2px -1px;border:1px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--ac)}
+.panel .cal{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 18px;border-radius:24px;text-decoration:none;
+  font:500 14px "Playfair Display";letter-spacing:.06em;background:var(--chip);color:var(--chipt)}
+.panel .cal svg{width:16px;height:16px}
+.events .calall{margin-top:20px}
 .panel .orn{display:block;width:150px;height:18px;margin:14px auto 0}
 
 /* Mehendi: henna green, mustard line work */
@@ -310,6 +341,7 @@ body.started #music{display:grid}
 </div>
 
 <canvas id="petals"></canvas>
+<div id="scrollHint" aria-hidden="true"><div class="mouse"></div><svg class="chev" viewBox="0 0 14 14"><path d="M2 4l5 5 5-5" fill="none" stroke="#8a6c34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><small>SCROLL</small></div>
 <button id="music" aria-label="Music on or off"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#6d5124" stroke="none"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 
 <main class="wrap">
@@ -354,11 +386,13 @@ body.started #music{display:grid}
   <!-- PRIYANKA -->
   <section class="bride b-p" id="priyanka">
     <div class="kicker" data-a="up">The bride</div>
+    <div class="btag" data-a="up">Our beloved daughter</div>
     <div class="arch" data-a="flip">
       <svg class="dome" viewBox="0 0 60 46"><path d="M30 0c3 6 8 8 8 14 0 4-3 7-8 7s-8-3-8-7c0-6 5-8 8-14z" fill="#e2d1a5"/><path d="M4 46c0-16 12-24 26-24s26 8 26 24z" fill="#b8975a"/></svg>
       <div class="pic"><div><img src="priyanka.jpg" alt="Priyanka" loading="lazy"><div class="shine"></div></div></div>
     </div>
     <div class="bname script" data-a="up">Priyanka</div>
+    <svg class="bflour" viewBox="0 0 230 22" data-a="zoom"><path d="M8 11h80M142 11h80" stroke="#b8975a" stroke-width="1"/><path d="M88 11c8-9 18-9 27 0 9 9 19 9 27 0" fill="none" stroke="#b8975a" stroke-width="1.3"/><circle cx="115" cy="11" r="3.4" fill="#d9b3ae"/><circle cx="8" cy="11" r="2" fill="#b8975a"/><circle cx="222" cy="11" r="2" fill="#b8975a"/></svg>
     <p class="invline" data-a="up">The Rajpurohit family invites you to bless Priyanka as she takes her seven pheras.</p>
     <div class="pheredate" id="phereP" data-a="zoom"></div>
   </section>
@@ -366,12 +400,14 @@ body.started #music{display:grid}
   <!-- KOMAL -->
   <section class="bride b-k" id="komal">
     <div class="kicker" data-a="up">The bride</div>
+    <div class="btag" data-a="up">Our beloved daughter</div>
     <div class="arch" data-a="flip">
       <svg class="dome" viewBox="0 0 60 46"><path d="M30 0c3 6 8 8 8 14 0 4-3 7-8 7s-8-3-8-7c0-6 5-8 8-14z" fill="#e2d1a5"/><path d="M4 46c0-16 12-24 26-24s26 8 26 24z" fill="#b8975a"/></svg>
       <div class="pic"><div class="slides" id="komalSlides"><img class="on" src="komal-1.jpg" alt="Komal" loading="lazy"><img src="komal-2.jpg" alt="Komal" loading="lazy"><div class="shine"></div></div></div>
       <div class="dots" id="komalDots"><i class="on"></i><i></i></div>
     </div>
     <div class="bname script" data-a="up">Komal</div>
+    <svg class="bflour" viewBox="0 0 230 22" data-a="zoom"><path d="M8 11h80M142 11h80" stroke="#b8975a" stroke-width="1"/><path d="M88 11c8-9 18-9 27 0 9 9 19 9 27 0" fill="none" stroke="#b8975a" stroke-width="1.3"/><circle cx="115" cy="11" r="3.4" fill="#d9b3ae"/><circle cx="8" cy="11" r="2" fill="#b8975a"/><circle cx="222" cy="11" r="2" fill="#b8975a"/></svg>
     <p class="invline" data-a="up">The Rajpurohit family invites you to bless Komal as she takes her seven pheras.</p>
     <div class="pheredate" id="phereK" data-a="zoom"></div>
   </section>
@@ -382,6 +418,7 @@ body.started #music{display:grid}
     <h2 data-a="up">The Celebrations</h2>
     <p class="sub" data-a="up">Four days, seven celebrations. Scroll through each one.</p>
     <div class="chips" id="evChips" data-a="up"></div>
+    <a class="btn calall" id="calAll" data-a="up" download="rajpurohit-wedding.ics">Save all dates to calendar</a>
   </section>
   <div id="scenes"></div>
 
@@ -431,13 +468,13 @@ const INVITE = {
   // day: MM-DD (year comes from INVITE.year)
   // time: e.g. "7:00 PM" (TODO for each); venue: leave "" to use main venue
   events: [
-    { key:"mehendi", hi:"मेहंदी",       en:"Mehendi",            day:"03-07", part:"",        time:"", venue:"", desc:"Henna, songs and laughter as the brides' hands are adorned." },
-    { key:"haldi",   hi:"हल्दी",         en:"Haldi",              day:"03-08", part:"Morning", time:"", venue:"", desc:"A turmeric morning of blessings, colour and joy." },
-    { key:"bandoli", hi:"बड़ी बंदोली",    en:"Badi Bandoli",       day:"03-08", part:"Evening", time:"", venue:"", desc:"An evening of family, feasting and celebration." },
-    { key:"baraat",  hi:"बारात स्वागत",   en:"Baraat Welcome",     day:"03-09", part:"Evening", time:"", venue:"", desc:"Dhol, dance and a royal welcome for the baraat." },
-    { key:"phere",   hi:"फेरे · प्रियंका",  en:"Priyanka's Phere",   day:"03-09", part:"Night",   time:"", venue:"", desc:"Priyanka takes the seven sacred vows." },
-    { key:"phere2",  hi:"फेरे · कोमल",     en:"Komal's Phere",      day:"03-10", part:"Morning", time:"", venue:"", desc:"Komal takes the seven sacred vows." },
-    { key:"bidai",   hi:"विदाई",          en:"Bidai",              day:"03-10", part:"Evening", time:"", venue:"", desc:"A loving farewell as our daughters begin their new journeys." }
+    { key:"mehendi", hi:"मेहंदी",       en:"Mehendi",            day:"03-07", part:"",        time:"", venue:"", dress:"Shades of green", sw:["#3f8a4f","#9cc46b"], desc:"Henna, songs and laughter as the brides' hands are adorned." },
+    { key:"haldi",   hi:"हल्दी",         en:"Haldi",              day:"03-08", part:"Morning", time:"", venue:"", dress:"Yellow and white", sw:["#f2c200","#ffffff"], desc:"A turmeric morning of blessings, colour and joy." },
+    { key:"bandoli", hi:"बड़ी बंदोली",    en:"Badi Bandoli",       day:"03-08", part:"Evening", time:"", venue:"", dress:"Pink, bandhani and leheriya", sw:["#d81b6b","#f6a623"], desc:"An evening of family, feasting and celebration." },
+    { key:"baraat",  hi:"बारात स्वागत",   en:"Baraat Welcome",     day:"03-09", part:"Evening", time:"", venue:"", dress:"Royal ethnic, safas for the men", sw:["#1c2b63","#e8c25e"], desc:"Dhol, dance and a royal welcome for the baraat." },
+    { key:"phere",   hi:"फेरे · प्रियंका",  en:"Priyanka's Phere",   day:"03-09", part:"Night",   time:"", venue:"", dress:"Traditional reds and gold", sw:["#a8142a","#e9bf60"], desc:"Priyanka takes the seven sacred vows." },
+    { key:"phere2",  hi:"फेरे · कोमल",     en:"Komal's Phere",      day:"03-10", part:"Morning", time:"", venue:"", dress:"Soft pastels and gold", sw:["#f4c7c3","#e9bf60"], desc:"Komal takes the seven sacred vows." },
+    { key:"bidai",   hi:"विदाई",          en:"Bidai",              day:"03-10", part:"Evening", time:"", venue:"", dress:"Soft pastels", sw:["#c9b6e4","#f7d6c9"], desc:"A loving farewell as our daughters begin their new journeys." }
   ]
 };
 /* ================================================================= */
@@ -448,6 +485,23 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const dOf = e => new Date(`${INVITE.year}-${e.day}T00:00:00+05:30`);
 const fmtDay = d => d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"});
 const fmtShort = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+/* ---- calendar (.ics) ---- */
+function icsHref(list){
+  const pad = n => String(n).padStart(2,"0");
+  const ymd = (e, plus=0) => { const d = new Date(Date.UTC(INVITE.year, +e.day.slice(0,2)-1, +e.day.slice(3)+plus)); return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate()); };
+  const tx = t => String(t).replace(/[\\,;]/g, m => "\\"+m).replace(/\n/g,"\\n");
+  const L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rajpurohit Wedding//EN","CALSCALE:GREGORIAN"];
+  list.forEach(e => {
+    const v = e.venue || INVITE.venue.name || "";
+    L.push("BEGIN:VEVENT", `UID:${e.key}-${INVITE.year}@rajpurohit-wedding`, `DTSTAMP:${ymd(e)}T000000Z`,
+      `DTSTART;VALUE=DATE:${ymd(e)}`, `DTEND;VALUE=DATE:${ymd(e,1)}`,
+      `SUMMARY:${tx(e.en + (e.part ? " (" + e.part + ")" : "") + " · Priyanka & Komal's wedding")}`,
+      v ? `LOCATION:${tx(v)}` : "", `DESCRIPTION:${tx(e.desc + (e.dress ? " Dress code: " + e.dress + "." : "") + " https://gauravxads.github.io/rajpurohit-wedding/")}`,
+      "END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(L.filter(Boolean).join("\r\n"));
+}
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- art for each celebration scene ---- */
@@ -574,6 +628,7 @@ const SCENE_COL = { mehendi:"#2c5a3f", haldi:"#e39a0c", bandoli:"#c2185b", baraa
   $("#phereP").textContent = `Phere · ${fmtShort(dOf(pp))} · ${pp.part}`;
   $("#phereK").textContent = `Phere · ${fmtShort(dOf(pk))} · ${pk.part}`;
 
+  $("#calAll").href = icsHref(INVITE.events);
   const box = $("#scenes"), chips = $("#evChips"), dayNo = {}; let dn = 0;
   INVITE.events.forEach((e, k) => {
     if (!dayNo[e.day]) dayNo[e.day] = ++dn;
@@ -590,19 +645,21 @@ const SCENE_COL = { mehendi:"#2c5a3f", haldi:"#e39a0c", bandoli:"#c2185b", baraa
         <div class="t-hi" data-a="up">${esc(hiName)}</div>
         ${sub ? `<div class="t-sc" data-a="up">${sub}'s Phere</div>` : `<div class="t-en" data-a="up">${esc(e.en)}</div>`}
         <div class="desc" data-a="up">${esc(e.desc)}</div>
+        ${e.dress?`<div class="dress" data-a="up"><b>Dress code</b>${(e.sw||[]).map(c=>`<i style="background:${c}"></i>`).join("")} ${esc(e.dress)}</div>`:""}
         <div class="meta" data-a="up">
           ${e.part?`<span>${esc(e.part)}</span>`:""}
           <span class="${e.time?"":"tba"}">${e.time?esc(e.time):"Time: "+TBA}</span>
           <span class="${(e.venue||INVITE.venue.name)?"":"tba"}">${esc(e.venue||INVITE.venue.name||"Venue: "+TBA)}</span>
         </div>
       </div>`;
+    sc.querySelector(".panel").insertAdjacentHTML("beforeend", `<a class="cal" data-a="up" href="${icsHref([e])}" download="${e.key}.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</a>`);
     sc.querySelector(".panel").insertAdjacentHTML("beforeend", ORN(SCENE_AC[e.key]||"#b8975a"));
     box.appendChild(sc);
   });
 
   const V = INVITE.venue;
   $("#venueName").innerHTML = V.name ? `<b>${esc(V.name)}</b>` : `<span class="tba">${TBA}</span>`;
-  $("#venueAddr").textContent = V.address || "";
+  $("#venueAddr").textContent = V.address || "Full address and map coming soon";
   if (V.mapUrl) $("#venueBtn").innerHTML = `<a class="btn" href="${esc(V.mapUrl)}" target="_blank" rel="noopener">Open in Maps</a>`;
 })();
 
@@ -764,7 +821,9 @@ function burstAt(x, y, n){
 /* ---- scroll stays locked until the card is scratched ---- */
 let locked = true;
 document.documentElement.classList.add("locked");
-function unlock(){ locked = false; document.documentElement.classList.remove("locked"); document.body.classList.remove("locked"); }
+function unlock(){ locked = false; document.documentElement.classList.remove("locked"); document.body.classList.remove("locked");
+  setTimeout(() => { if (scrollY < 60) $("#scrollHint").classList.add("show"); }, 1400); }
+addEventListener("scroll", () => { if (scrollY > 60) $("#scrollHint").classList.remove("show"); }, { passive:true });
 let lastNudge = 0;
 const block = e => { if (!locked || e.target.closest && e.target.closest("#scratch")) return; e.preventDefault();
   if (document.body.classList.contains("started") && Date.now() - lastNudge > 700){ lastNudge = Date.now(); window.__nudge && window.__nudge(); } };
