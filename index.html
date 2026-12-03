@@ -199,7 +199,7 @@ p.lead{font-size:21px;margin-top:16px}
 .diya .flame{transform-origin:50% 100%;animation:flick 1.4s ease-in-out infinite}
 @keyframes flick{50%{transform:scale(.9,1.08) rotate(2deg)}}
 
-/* venue & rsvp */
+/* venue */
 .cards{display:grid;gap:18px;margin-top:34px}
 .info{background:#fff;border-radius:18px;padding:26px 20px;box-shadow:0 10px 30px rgba(107,15,26,.15);
   border:1px solid rgba(212,162,76,.5);position:relative}
@@ -329,22 +329,17 @@ body.started.past #share{display:block}
     <div class="qe" data-a="up">Seven rounds, seven promises, a lifetime together.</div>
   </section>
 
-  <!-- VENUE & RSVP -->
+  <!-- VENUE -->
   <section class="light" id="details">
     <div class="edge top"></div>
-    <div class="kicker" data-a="up">Join us</div>
-    <h2 data-a="up">Venue &amp; RSVP</h2>
+    <div class="kicker" data-a="up">Celebrations in</div>
+    <h2 data-a="up">Venue</h2>
     <div class="cards">
-      <div class="info" data-a="left">
+      <div class="info" data-a="zoom">
         <h3>Venue</h3>
         <p id="venueName"></p>
         <p id="venueAddr" style="font-size:16px"></p>
         <div id="venueBtn"></div>
-      </div>
-      <div class="info" data-a="right">
-        <h3>RSVP</h3>
-        <p id="rsvpText"></p>
-        <div id="rsvpBtn"></div>
       </div>
     </div>
   </section>
@@ -370,11 +365,6 @@ const INVITE = {
     name: "Rajasthan",            // TODO exact venue name
     address: "",                  // TODO venue address
     mapUrl: ""                    // TODO Google Maps link
-  },
-  rsvp: {
-    name: "",                     // TODO contact person
-    phone: "917021900361",        // WhatsApp/call number with country code
-    show: "+91 70219 00361"       // how the number is shown on the page
   },
   // date: YYYY-MM-DD (month-day; year comes from INVITE.year)
   // time: e.g. "7:00 PM" (TODO for each); venue: leave "" to use main venue
@@ -443,19 +433,11 @@ const ICONS = {
     tl.appendChild(c);
   });
 
-  // venue & rsvp
-  const V = INVITE.venue, R = INVITE.rsvp;
+  // venue
+  const V = INVITE.venue;
   $("#venueName").innerHTML = V.name ? `<b>${esc(V.name)}</b>` : `<span class="tba">${TBA}</span>`;
   $("#venueAddr").textContent = V.address || "";
   if (V.mapUrl) $("#venueBtn").innerHTML = `<a class="btn" href="${esc(V.mapUrl)}" target="_blank" rel="noopener">Open in Maps</a>`;
-  if (R.phone){
-    $("#rsvpText").innerHTML = `Kindly let us know you're coming${R.name?`<br><b>${esc(R.name)}</b>`:""}<br><b>${esc(R.show||R.phone)}</b>`;
-    const msg = encodeURIComponent(`Namaste! I'd love to attend the weddings of Priyanka and Komal.`);
-    $("#rsvpBtn").innerHTML = `<a class="btn" href="https://wa.me/${esc(R.phone.replace(/\D/g,""))}?text=${msg}" target="_blank" rel="noopener">RSVP on WhatsApp</a>
-      <a class="btn ghost" href="tel:+${esc(R.phone.replace(/\D/g,""))}">Call</a>`;
-  } else {
-    $("#rsvpText").innerHTML = `<span class="tba">RSVP details ${TBA.toLowerCase()}</span>`;
-  }
 })();
 
 /* ---- toran ---- */
