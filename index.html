@@ -858,9 +858,12 @@ const Synth = (() => {
 })();
 
 /* ---- background song: plays SONG if it is in the repo, otherwise the santoor above ---- */
-const SONG = "Din Shagna Da Phillauri 128 Kbps.mp3";   // song file next to index.html
+const SONG = "1762363370_LukChupNaJaoJi.mp3";   // song file next to index.html
+const SONG_START = 60;                             // seconds: start (and loop back) at 1:00
 const Music = (() => {
-  const a = new Audio(); a.src = encodeURI(SONG); a.loop = true; a.preload = "auto"; a.volume = 0;
+  const a = new Audio(); a.src = encodeURI(SONG); a.loop = false; a.preload = "auto"; a.volume = 0;
+  a.addEventListener("loadedmetadata", () => { if (a.currentTime < 1 && a.duration > SONG_START) a.currentTime = SONG_START; });
+  a.addEventListener("ended", () => { a.currentTime = SONG_START; a.play().catch(()=>{}); });
   let songOK = null, mode = null, playing = false, wanted = true, fade = null;
   a.addEventListener("canplaythrough", () => songOK = true, { once:true });
   a.addEventListener("error", () => songOK = false, { once:true });
@@ -870,6 +873,7 @@ const Music = (() => {
   function start(){
     playing = true; btn.classList.remove("off");
     if (mode === "synth" || songOK === false){ mode = "synth"; return Synth.start(); }
+    if (a.readyState >= 1 && a.currentTime < 1 && a.duration > SONG_START) a.currentTime = SONG_START;
     a.play().then(() => { mode = "song"; ramp(.85); }).catch(() => { if (songOK === false || a.error) { mode = "synth"; Synth.start(); }
       else addEventListener("pointerdown", () => { if (wanted && playing) start(); }, { once:true }); });
   }
