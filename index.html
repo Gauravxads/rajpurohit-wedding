@@ -858,9 +858,9 @@ const Synth = (() => {
 })();
 
 /* ---- background song: plays SONG if it is in the repo, otherwise the santoor above ---- */
-const SONG = "song.mp3";            // file name of the song uploaded next to index.html
+const SONG = "Din Shagna Da Phillauri 128 Kbps.mp3";   // song file next to index.html
 const Music = (() => {
-  const a = new Audio(); a.src = SONG; a.loop = true; a.preload = "auto"; a.volume = 0;
+  const a = new Audio(); a.src = encodeURI(SONG); a.loop = true; a.preload = "auto"; a.volume = 0;
   let songOK = null, mode = null, playing = false, wanted = true, fade = null;
   a.addEventListener("canplaythrough", () => songOK = true, { once:true });
   a.addEventListener("error", () => songOK = false, { once:true });
