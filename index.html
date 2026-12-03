@@ -157,6 +157,9 @@ section{position:relative;z-index:2;padding:90px 26px;text-align:center;overflow
 @keyframes wheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}80%{opacity:0;transform:translateY(9px)}100%{opacity:0}}
 #scrollHint .chev{width:14px;height:14px;margin-top:-6px;animation:bob 1.6s ease-in-out infinite}
 #scrollHint small{font:600 10px "Playfair Display";letter-spacing:.32em;color:var(--goldd);margin-right:-.32em}
+#scrollHint.side{left:auto;right:max(6px,env(safe-area-inset-right));bottom:auto;top:50%;transform:translateY(-50%);padding:10px 5px;gap:5px}
+#scrollHint.side .mouse{width:16px;height:25px;border-width:1.6px}
+#scrollHint.side small{writing-mode:vertical-rl;letter-spacing:.28em;margin:0}
 
 h2{font-family:"Playfair Display";font-size:29px;line-height:1.2;color:var(--plum);font-weight:400;letter-spacing:.04em}
 .kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--goldd);margin-bottom:10px}
@@ -822,7 +825,15 @@ function burstAt(x, y, n){
 let locked = true;
 document.documentElement.classList.add("locked");
 function unlock(){ locked = false; document.documentElement.classList.remove("locked"); document.body.classList.remove("locked");
-  setTimeout(() => { if (scrollY < 60) $("#scrollHint").classList.add("show"); }, 1400); }
+  setTimeout(() => { if (scrollY < 60){ placeHint(); $("#scrollHint").classList.add("show"); } }, 1400); }
+function placeHint(){
+  const h = $("#scrollHint"); h.classList.remove("side");
+  const r = h.getBoundingClientRect();
+  const hit = ["#countdown", "#scratch", ".hint"].some(q => { const el = $(q); if (!el) return false; const b = el.getBoundingClientRect();
+    return b.height > 0 && b.bottom > r.top - 6 && b.top < r.bottom && b.right > r.left && b.left < r.right; });
+  if (hit) h.classList.add("side");
+}
+addEventListener("resize", () => { if ($("#scrollHint").classList.contains("show")) placeHint(); });
 addEventListener("scroll", () => { if (scrollY > 60) $("#scrollHint").classList.remove("show"); }, { passive:true });
 let lastNudge = 0;
 const block = e => { if (!locked || e.target.closest && e.target.closest("#scratch")) return; e.preventDefault();
